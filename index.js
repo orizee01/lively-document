@@ -88,7 +88,6 @@
 
 // }
 
-
 // function exercice9() {
 //   let truncate = "Microverse";
 //   console.log(truncate.substring(0, 5), truncate.substring(5));
@@ -124,7 +123,6 @@
 //   for (let i = bigarr.length - 1; i >= 0; i--)
 //     for (let j = bigarr[i].length - 1; j >= 0; j--)
 //       console.log(bigarr[i][j]);
-
 
 // }
 
@@ -171,7 +169,6 @@
 // }
 // let result = ex15([1, 2, 3, 4, 5]);
 
-
 // let s = "Hello ?";
 // //console.log(s[0],s.substring(1));
 // function ex16() {
@@ -180,7 +177,6 @@
 
 //   function revTranslate(arr) {
 //     let revArr = [];
-
 
 //     arr.forEach((num, index) => {
 
@@ -216,7 +212,6 @@
 //   }
 //   return num > 1;
 // }
-
 
 // function vowelsAndConsonants(s) {
 //   const vowels = ['a', 'e', 'i', 'o', 'u'];
@@ -269,7 +264,6 @@
 //   }
 //   // else if ((annotation=='PM' && time12==12))
 //   //     time.splice(0,1,time12)
-
 
 //   militaryTime = time.join(':');
 //   console.log(time, militaryTime)
@@ -334,7 +328,6 @@
 // }
 //chunkArrayInGroups([1,2,3,4,5],4)
 
-
 // let n =6;
 
 // for ( let i=0; i<n; i++){
@@ -347,15 +340,15 @@
 //         }
 //         console.log(string);
 // }
-// for(let i=0 ; i < n ; i++){ 
-//   let stairs = ""; 
-//   for(let j = 0; j < n-i-1 ; j++){ 
-//     stairs+= " "; 
-//   } 
-//   for(let k=0; k <=i ; k++){ 
-//     stairs+= "#"; 
-//   } 
-//   console.log(stairs); 
+// for(let i=0 ; i < n ; i++){
+//   let stairs = "";
+//   for(let j = 0; j < n-i-1 ; j++){
+//     stairs+= " ";
+//   }
+//   for(let k=0; k <=i ; k++){
+//     stairs+= "#";
+//   }
+//   console.log(stairs);
 // }
 // let arr = [1, 2, 3, 4];
 
@@ -371,12 +364,10 @@
 //   finArray.push(newArray)
 //   // console.log((finArray))
 // }
-  
+
 //   return finArray;
 // }
-  // how to loop through an array of object and filter the invalid id
-  let arr = [ {id: 1}, {id: 2},{} , {id: 3}, {id: 4}];
-  let newArr = arr.filter(el => el.id);
-   console.log(newArr)
-
-
+// how to loop through an array of object and filter the invalid id
+let arr = [{ id: 1 }, { id: 2 }, {}, { id: 3 }, { id: 4 }];
+let newArr = arr.filter((el) => el.id);
+console.log(newArr);
