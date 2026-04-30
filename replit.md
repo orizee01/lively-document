@@ -1,8 +1,8 @@
-# Lively
+# Back Office
 
 ## Overview
 
-Lively is a web application featuring a sign-in/login page with a modern, dark-themed UI. The project is currently in its early stages — it consists of a static HTML login page served by a minimal Node.js HTTP server. The frontend uses Tailwind CSS (via CDN) and Google Fonts for styling. There is also an `index.js` file with commented-out JavaScript exercises, suggesting this project may have evolved from a learning/practice environment into a web app.
+A login UI for a Back Office application, built with React, TypeScript, Vite, and Tailwind CSS. The interface features a clean light theme with a subtle grid background, a purple brand accent, and a card-based login form with email and password fields.
 
 ## User Preferences
 
@@ -11,36 +11,39 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Frontend
-- **Single HTML page** (`index.html`) serving as the login/sign-in screen
-- **Tailwind CSS** loaded via CDN (`https://cdn.tailwindcss.com`) — no build step required
-- **Google Fonts**: Uses "Playfair Display" (serif, for headings) and "Inter" (sans-serif, for body text)
-- **Design**: Dark theme with a radial gradient background (`#1a0b0b` base), glassmorphism-style input fields with subtle borders and transparency
-- **No frontend framework** (React, Vue, etc.) — just plain HTML/CSS with inline Tailwind classes
+- **Framework**: React 18 with TypeScript
+- **Build tool**: Vite 5
+- **Styling**: Tailwind CSS 3 (PostCSS-based, properly installed — not via CDN)
+- **Fonts**: Inter (loaded via Google Fonts)
 
-### Backend
-- **Bare Node.js HTTP server** (`server.js`) — no Express or other framework
-- Serves static files from the project root directory
-- Handles basic MIME type mapping for HTML, CSS, JS, PNG, JPG, and SVG files
-- Runs on port **5000**, bound to `0.0.0.0`
-- No API routes, no authentication logic, no database — purely a static file server at this point
+### Component Structure
+- `src/main.tsx` — React entry point that mounts the App into `#root`
+- `src/App.tsx` — Top-level App component
+- `src/pages/LoginPage.tsx` — The Back Office login page; manages form state and submit handler
+- `src/components/LogoIcon.tsx` — The three-bar brand mark (SVG)
+- `src/components/EmailInput.tsx` — Controlled email input with user icon
+- `src/components/PasswordInput.tsx` — Controlled password input with eye-toggle visibility and "Reset here" link
+- `src/index.css` — Tailwind directives and global styles (grid background, purple glow effect)
 
-### Key Architectural Decisions
-1. **No framework on the backend**: The server uses Node.js `http` and `fs` modules directly. This keeps things simple but means any future API routes, authentication, or database integration will need to be built from scratch or a framework (like Express) should be added.
-2. **No build tools on the frontend**: Tailwind is loaded via CDN rather than installed as a dependency. This avoids needing a build pipeline but limits Tailwind customization (no `tailwind.config.js` purging, custom plugins, etc.).
-3. **Flat file structure**: Everything lives in the project root. As the project grows, files should be organized into directories (e.g., `public/` for static assets, `src/` for server code).
+### Build & Dev
+- `npm run dev` — Starts the Vite dev server on port 5000, host `0.0.0.0`, with all hosts allowed (required for Replit's iframe proxy)
+- `npm run build` — Type-checks via `tsc` then builds the production bundle
+- `npm run preview` — Previews the production build
 
-### File Purposes
+### Configuration Files
 | File | Purpose |
 |------|---------|
-| `index.html` | Login/sign-in page UI (incomplete — HTML appears truncated) |
-| `server.js` | Static file server using Node.js built-in `http` module |
-| `index.js` | Commented-out JavaScript exercises (not currently used by the app) |
+| `vite.config.ts` | Vite config: React plugin, port 5000, allowed hosts |
+| `tsconfig.json` / `tsconfig.node.json` | TypeScript compiler options |
+| `tailwind.config.js` | Tailwind content paths and theme extensions |
+| `postcss.config.js` | PostCSS plugins (tailwindcss, autoprefixer) |
+| `index.html` | HTML entry point that loads `src/main.tsx` |
 
 ## External Dependencies
 
-- **Tailwind CSS** (CDN): `https://cdn.tailwindcss.com` — utility-first CSS framework for styling
-- **Google Fonts** (CDN): Playfair Display and Inter font families
-- **Node.js built-in modules**: `http`, `fs`, `path` — no npm packages are currently used
-- **No database** configured yet
-- **No authentication** system implemented yet
-- **No package.json** present — one should be created if npm dependencies are added
+- **React** & **React DOM** (v18.3.1)
+- **Vite** (v5) & **@vitejs/plugin-react**
+- **TypeScript** (v5.7)
+- **Tailwind CSS** (v3.4) with **PostCSS** and **Autoprefixer**
+- **Google Fonts** (Inter) via CSS `@import`
+- No backend, database, or authentication system yet — the form currently logs credentials to the console on submit
