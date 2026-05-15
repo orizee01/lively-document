@@ -1,7 +1,7 @@
-import LoginPage from "./pages/LoginPage";
+import LivelyLoginPage from "./pages/LivelyLoginPage";
 
 function App() {
-  return <LoginPage />;
+  return <LivelyLoginPage />;
 }
 
 export default App;
