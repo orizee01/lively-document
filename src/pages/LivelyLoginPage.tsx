@@ -2,7 +2,11 @@ import { useState, FormEvent } from "react";
 import heroSphere from "/assets/hero-sphere.png";
 import logo from "/assets/logo.png";
 
-function LivelyLoginPage() {
+interface LivelyLoginPageProps {
+  onLogin: () => void;
+}
+
+function LivelyLoginPage({ onLogin }: LivelyLoginPageProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -10,6 +14,7 @@ function LivelyLoginPage() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log("Login:", { email, password });
+    onLogin();
   };
 
   return (
@@ -161,14 +166,11 @@ function LivelyLoginPage() {
 
         {/* ── Right: Hero image ── */}
         <div className="w-full lg:w-[55%] flex justify-end">
-          <div
-            className="w-full max-w-xl aspect-square"
-            style={{ borderRadius: "56px", overflow: "hidden" }}
-          >
+          <div className="w-full max-w-xl aspect-square rounded-[36px] overflow-visible relative">
             <img
               src={heroSphere}
               alt="Event visual"
-              className="w-full h-full object-cover"
+              className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-[140%] h-auto max-h-full object-cover rounded-[36px] shadow-2xl"
             />
           </div>
         </div>
